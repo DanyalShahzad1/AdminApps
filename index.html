@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Apps Trainer — TD teller codes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#f0f2ef; --ink:#16201c; --muted:#5c6b64;
+  --faint:#8a988f; --line:#e2e6e1; --line-strong:#cdd4ce;
+  --brand:#0a7d55; --brand-soft:#e4f3ec;
+  --cif:#1e6fd9; --cif-bg:#e7f0fc;
+  --cpa:#0a9d5f; --cpa-bg:#e2f4ea;
+  --acs:#7c48d6; --acs-bg:#efe8fb;
+  --ccs:#c9761a; --ccs-bg:#fbeed9;
+  --afx:#c62d80; --afx-bg:#fbe6f0;
+  --mtg:#c23b3b; --mtg-bg:#fbe6e6;
+  --shadow:0 1px 2px rgba(20,32,28,.05),0 4px 16px rgba(20,32,28,.04);
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0c1512; --surface:#121e19; --surface-2:#182a23; --ink:#e8efea; --muted:#9fb0a7;
+  --faint:#6f8177; --line:#22332b; --line-strong:#2e4238;
+  --brand:#3ddb96; --brand-soft:#16362a;
+  --cif:#5ba3f5; --cif-bg:#12283f;
+  --cpa:#3ddb96; --cpa-bg:#123528;
+  --acs:#b085f5; --acs-bg:#26193f;
+  --ccs:#e6a44f; --ccs-bg:#3a2a12;
+  --afx:#ef77b4; --afx-bg:#3a1428;
+  --mtg:#ef7676; --mtg-bg:#3a1616;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.logo .dot{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#fff;font-family:'IBM Plex Mono';font-weight:600;font-size:13px}
+[data-theme="dark"] .logo .dot{color:#0c1512}
+.nav{display:flex;gap:2px;margin-left:auto;background:var(--surface-2);padding:4px;border-radius:11px;border:1px solid var(--line)}
+.nav button{font-family:inherit;font-size:13.5px;font-weight:500;color:var(--muted);background:none;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;transition:.15s}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.themebtn{background:var(--surface-2);border:1px solid var(--line);width:38px;height:38px;border-radius:10px;cursor:pointer;color:var(--muted);display:grid;place-items:center;font-size:16px}
+.themebtn:hover{color:var(--ink)}
+
+/* hero / command trainer */
+.hero{padding:38px 0 26px}
+.eyebrow{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:500;margin-bottom:12px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:-.02em;font-weight:700;max-width:16ch}
+.hero p.sub{color:var(--muted);font-size:15.5px;margin-top:12px;max-width:52ch}
+
+.terminal{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.term-top{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.term-top .lights{display:flex;gap:6px}
+.term-top .lights i{width:11px;height:11px;border-radius:50%;display:block}
+.term-top .lights i:nth-child(1){background:#e5604d}.term-top .lights i:nth-child(2){background:#e6b04a}.term-top .lights i:nth-child(3){background:#4caf7d}
+.term-top span{font-family:'IBM Plex Mono';font-size:12px;color:var(--faint);margin-left:6px}
+.term-body{padding:20px}
+.prompt-row{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono';font-size:clamp(18px,3.5vw,24px)}
+.prompt-row .chev{color:var(--brand);font-weight:600}
+#cmd{flex:1;font-family:'IBM Plex Mono';font-size:inherit;font-weight:500;background:none;border:none;outline:none;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;min-width:0}
+#cmd::placeholder{color:var(--faint);text-transform:none;letter-spacing:normal}
+.term-out{margin-top:18px;min-height:64px}
+.res-card{border-radius:11px;padding:15px 16px;border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.res-sys{font-family:'IBM Plex Mono';font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;white-space:nowrap;letter-spacing:.05em}
+.res-main{flex:1;min-width:0}
+.res-code{font-family:'IBM Plex Mono';font-weight:600;font-size:16px}
+.res-desc{color:var(--muted);font-size:14px;margin-top:3px}
+.res-empty{color:var(--faint);font-family:'IBM Plex Mono';font-size:14px;padding:8px 2px}
+.hint-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.hint-row .lbl{font-size:12px;color:var(--faint);align-self:center;margin-right:2px}
+.chip{font-family:'IBM Plex Mono';font-size:12px;font-weight:500;padding:5px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+
+/* view sections */
+.view{display:none;padding:8px 0 60px}
+.view.on{display:block}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.view-head h2{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.view-head p{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.fbtn{font-family:'IBM Plex Mono';font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}
+.fbtn:hover{border-color:var(--line-strong);color:var(--ink)}
+.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.searchbox{position:relative;margin-bottom:18px}
+.searchbox input{width:100%;font-family:'IBM Plex Sans';font-size:15px;padding:12px 14px 12px 40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);outline:none;transition:.15s}
+.searchbox input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint)}
+
+/* code grid */
+.sys-block{margin-bottom:28px}
+.sys-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sys-tag{font-family:'IBM Plex Mono';font-weight:600;font-size:13px;padding:4px 10px;border-radius:7px;letter-spacing:.05em}
+.sys-title .name{font-weight:600;font-size:15px}
+.sys-title .count{font-size:12px;color:var(--faint);margin-left:auto;font-family:'IBM Plex Mono'}
+.code-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.code-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:13px 15px;transition:.15s;border-left-width:3px}
+.code-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.code-card .top{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.code-card .code{font-family:'IBM Plex Mono';font-weight:600;font-size:15px}
+.code-card .screen{font-family:'IBM Plex Mono';font-size:11px;color:var(--faint);padding:2px 6px;background:var(--surface-2);border-radius:5px}
+.code-card .kbd{margin-left:auto;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--muted);padding:2px 7px;border:1px solid var(--line-strong);border-radius:5px;white-space:nowrap}
+.code-card .desc{color:var(--muted);font-size:13.5px;line-height:1.45}
+.nores{text-align:center;color:var(--faint);padding:50px 0;font-family:'IBM Plex Mono';font-size:14px}
+
+/* flashcards */
+.drill-wrap{max-width:600px;margin:0 auto}
+.card-stage{perspective:1600px;margin:20px 0}
+.flashcard{position:relative;width:100%;min-height:280px;cursor:pointer;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flashcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .sys-tag{position:absolute;top:16px;left:16px}
+.face .flipnote{position:absolute;bottom:16px;font-size:12px;color:var(--faint);font-family:'IBM Plex Mono'}
+.face .big-code{font-family:'IBM Plex Mono';font-weight:600;font-size:44px;letter-spacing:.02em}
+.face .prompt-q{font-size:15px;color:var(--muted);margin-top:14px}
+.face .answer{font-size:19px;font-weight:500;line-height:1.4;max-width:34ch}
+.face .a-screen{font-family:'IBM Plex Mono';font-size:13px;color:var(--faint);margin-top:10px}
+.drill-controls{display:flex;gap:10px;margin-top:8px}
+.drill-controls button{flex:1;font-family:inherit;font-size:14px;font-weight:600;padding:13px;border-radius:11px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.drill-controls .again:hover{border-color:var(--mtg);color:var(--mtg);background:var(--mtg-bg)}
+.drill-controls .got:hover{border-color:var(--cpa);color:var(--cpa);background:var(--cpa-bg)}
+.drill-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+.progress-track{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:var(--brand);border-radius:3px;transition:width .3s}
+.drill-done{text-align:center;padding:40px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.drill-done .big{font-family:'Space Grotesk';font-size:26px;font-weight:600;margin:12px 0 6px}
+
+/* quiz */
+.quiz-wrap{max-width:640px;margin:0 auto}
+.quiz-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.quiz-q{font-size:19px;font-weight:500;line-height:1.4;margin:14px 0 20px}
+.quiz-q .qcode{font-family:'IBM Plex Mono';font-weight:600;color:var(--brand)}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;margin-bottom:9px;transition:.13s;position:relative}
+.opt .mono{font-size:13.5px}
+.opt:hover:not(.locked){border-color:var(--line-strong);background:var(--surface-2)}
+.opt.correct{border-color:var(--cpa);background:var(--cpa-bg);color:var(--cpa);font-weight:500}
+.opt.wrong{border-color:var(--mtg);background:var(--mtg-bg);color:var(--mtg)}
+.opt.locked{cursor:default}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.nextbtn{font-family:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;background:var(--brand);color:#fff;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+[data-theme="dark"] .nextbtn{color:#0c1512}
+.nextbtn.show{opacity:1;pointer-events:auto}
+.quiz-score{font-family:'IBM Plex Mono';font-size:13px;color:var(--muted)}
+.mode-toggle{display:flex;gap:2px;background:var(--surface-2);padding:4px;border-radius:10px;border:1px solid var(--line);margin-bottom:18px;max-width:360px}
+.mode-toggle button{flex:1;font-family:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:none;padding:8px;border-radius:7px;cursor:pointer}
+.mode-toggle button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+
+/* progress */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .num{font-family:'Space Grotesk';font-size:30px;font-weight:700;line-height:1}
+.stat .lbl{font-size:12.5px;color:var(--muted);margin-top:6px}
+.mastery-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mastery-row:last-child{border:none}
+.mastery-row .sys-tag{min-width:52px;text-align:center}
+.mastery-bar{flex:1;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.mastery-bar i{display:block;height:100%;border-radius:4px;transition:width .4s}
+.mastery-row .pct{font-family:'IBM Plex Mono';font-size:13px;font-weight:500;min-width:42px;text-align:right}
+.reset-link{background:none;border:none;color:var(--faint);font-family:'IBM Plex Mono';font-size:12px;cursor:pointer;text-decoration:underline;margin-top:20px}
+.reset-link:hover{color:var(--mtg)}
+
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--faint);font-size:12.5px}
+footer .mono{font-size:12px}
+
+@media (max-width:640px){
+  .nav{margin-left:0;order:3;width:100%;overflow-x:auto}
+  .hbar{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
+  .code-grid{grid-template-columns:1fr}
+  .hero{padding:26px 0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .flashcard{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <div class="logo"><span class="dot">≡</span> Admin Apps Trainer</div>
+    <nav class="nav">
+      <button class="on" data-view="learn">Trainer</button>
+      <button data-view="browse">Reference</button>
+      <button data-view="drill">Flashcards</button>
+      <button data-view="quiz">Quiz</button>
+      <button data-view="progress">Progress</button>
+    </nav>
+    <button class="themebtn" id="theme" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- LEARN / COMMAND TRAINER -->
+  <section class="view on" id="view-learn">
+    <div class="hero">
+      <div class="eyebrow">C3 · S3 · Admin Apps</div>
+      <h1>Type the code. Learn what it does.</h1>
+      <p class="sub">The real skill is recall under pressure — a customer's in front of you and you need the code now. Type any Admin Apps code below and get the answer instantly. No card, no menu digging.</p>
+
+      <div class="terminal">
+        <div class="term-top">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <span>admin-apps · command lookup</span>
+        </div>
+        <div class="term-body">
+          <div class="prompt-row">
+            <span class="chev">&gt;</span>
+            <input id="cmd" autocomplete="off" spellcheck="false" placeholder="Try CIF, EACS, MACT, MPLAN…" aria-label="Enter a code">
+          </div>
+          <div class="term-out" id="termout">
+            <div class="res-empty">Start typing a code to see what it does…</div>
+          </div>
+          <div class="hint-row">
+            <span class="lbl">Quick jump:</span>
+            <button class="chip" data-fill="EACS">EACS</button>
+            <button class="chip" data-fill="MACT">MACT</button>
+            <button class="chip" data-fill="CARS">CARS</button>
+            <button class="chip" data-fill="MENUH">MENUH</button>
+            <button class="chip" data-fill="MPLAN">MPLAN</button>
+            <button class="chip" data-fill="ETOT">ETOT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE / REFERENCE -->
+  <section class="view" id="view-browse">
+    <div class="view-head">
+      <div><h2>Full reference</h2><p>Every code, grouped by system. Search or filter to narrow down.</p></div>
+    </div>
+    <div class="searchbox">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" placeholder="Search codes or descriptions — e.g. 'pin', 'hold', 'foreign cash'">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="browse-list"></div>
+  </section>
+
+  <!-- DRILL / FLASHCARDS -->
+  <section class="view" id="view-drill">
+    <div class="view-head">
+      <div><h2>Flashcards</h2><p>See a code, recall what it does, flip to check. Mark what you know.</p></div>
+    </div>
+    <div class="drill-wrap">
+      <div class="filters" id="drill-filters"></div>
+      <div id="drill-active">
+        <div class="drill-meta">
+          <span id="drill-counter">Card 1 of 0</span>
+          <span id="drill-known">0 known</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="drill-progress" style="width:0%"></div></div>
+        <div class="card-stage">
+          <div class="flashcard" id="flashcard">
+            <div class="face front">
+              <span class="sys-tag" id="fc-sys">CIF</span>
+              <div class="big-code mono" id="fc-code">—</div>
+              <div class="prompt-q">What does this code do?</div>
+              <div class="flipnote">click to flip</div>
+            </div>
+            <div class="face back">
+              <span class="sys-tag" id="fc-sys-b">CIF</span>
+              <div class="answer" id="fc-answer">—</div>
+              <div class="a-screen" id="fc-screen"></div>
+              <div class="flipnote">click to flip back</div>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button class="again" id="drill-again">✕ Review again</button>
+          <button class="got" id="drill-got">✓ Got it</button>
+        </div>
+      </div>
+      <div class="drill-done" id="drill-done" style="display:none">
+        <div style="font-size:34px">🎯</div>
+        <div class="big" id="done-msg">Deck complete</div>
+        <p style="color:var(--muted);font-size:14px" id="done-detail"></p>
+        <button class="nextbtn show" style="margin-top:18px" id="drill-restart">Restart deck</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="view-head">
+      <div><h2>Quiz</h2><p>Multiple choice. Missed answers come back around more often.</p></div>
+    </div>
+    <div class="quiz-wrap">
+      <div class="mode-toggle" id="quiz-mode">
+        <button class="on" data-qmode="c2m">Code → meaning</button>
+        <button data-qmode="m2c">Meaning → code</button>
+      </div>
+      <div class="filters" id="quiz-filters"></div>
+      <div class="quiz-card">
+        <div class="quiz-score" id="quiz-score">Score 0 / 0 · streak 0</div>
+        <div class="quiz-q" id="quiz-q">Loading…</div>
+        <div id="quiz-opts"></div>
+        <div class="quiz-foot">
+          <span class="quiz-score mono" id="quiz-feedback"></span>
+          <button class="nextbtn" id="quiz-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="view-progress">
+    <div class="view-head">
+      <div><h2>Your progress</h2><p>Saved in this browser. Mastery grows as you get codes right in quiz and flashcards.</p></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num" id="s-total">0</div><div class="lbl">Codes to learn</div></div>
+      <div class="stat"><div class="num" id="s-mastered">0</div><div class="lbl">Mastered</div></div>
+      <div class="stat"><div class="num" id="s-quizzes">0</div><div class="lbl">Quiz questions answered</div></div>
+      <div class="stat"><div class="num" id="s-accuracy">—</div><div class="lbl">Quiz accuracy</div></div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px">
+      <div style="font-weight:600;margin-bottom:6px">Mastery by system</div>
+      <div id="mastery-list"></div>
+    </div>
+    <button class="reset-link" id="reset">reset all progress</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Study aid for TD teller Admin Apps · CIF · CPA · ACS · CCS · AFX · MTG</p>
+    <p class="mono" style="margin-top:6px;color:var(--faint)">Personal learning tool — no customer data. Verify current codes against your branch reference.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const SYS = {
+  CIF:{name:"Customer Information",color:"cif"},
+  CPA:{name:"Customer Account Maintenance",color:"cpa"},
+  ACS:{name:"Access Card System",color:"acs"},
+  CCS:{name:"Loan Enquiry / Payments",color:"ccs"},
+  AFX:{name:"Foreign Currency",color:"afx"},
+  MTG:{name:"Mortgage Enquiry / Maintenance",color:"mtg"},
+};
+
+const CODES = [
+  // CIF
+  {sys:"CIF",code:"MENUE",screen:"MENUM",desc:"Main menu",kbd:""},
+  {sys:"CIF",code:"ETOT",screen:"",desc:"Total accounts, access cards, web/phone banking, account type (F9 for other accounts without a card)",kbd:""},
+  {sys:"CIF",code:"ECIF",screen:"MCIF",desc:"Customer address, telephone numbers, alias names",kbd:"ALT+O+I"},
+  {sys:"CIF",code:"EEMP",screen:"MEMP",desc:"Employment information and history",kbd:"ALT+O+Y"},
+  {sys:"CIF",code:"EOCI",screen:"MOCI",desc:"ID on file, date of birth, SIN, customer since, preferred language · province / deceased status",kbd:""},
+  {sys:"CIF",code:"ECID",screen:"MCID",desc:"Customer ID (unique identifier)",kbd:"ALT+O+D"},
+  {sys:"CIF",code:"ECOM",screen:"MCOM",desc:"Comments — messages and notes about customer and account",kbd:"ALT+O+M"},
+  {sys:"CIF",code:"EREL",screen:"MREL",desc:"Customer POA / parents",kbd:""},
+  {sys:"CIF",code:"EPNG",screen:"MPNG",desc:"Customer preferred name and gender",kbd:""},
+  {sys:"CIF",code:"EJNL",screen:"",desc:"Customer maintenance journal enquiry",kbd:""},
+  {sys:"CIF",code:"EJRS",screen:"MJRS",desc:"Tax residency information",kbd:""},
+  {sys:"CIF",code:"EOWN",screen:"COWN",desc:"Ownership / joint account holders",kbd:"ALT+O+W"},
+  {sys:"CIF",code:"EASA",screen:"MASA",desc:"Business customer signing profile",kbd:""},
+  {sys:"CIF",code:"EOAD",screen:"MOAD",desc:"Business customer directors / signors",kbd:""},
+  {sys:"CIF",code:"CHQQ",screen:"",desc:"Order cheques for customer",kbd:""},
+  {sys:"CIF",code:"ECHQ",screen:"",desc:"Inquire on last cheque order",kbd:""},
+  {sys:"CIF",code:"CHQC",screen:"",desc:"Cheque maintenance",kbd:""},
+
+  // CPA
+  {sys:"CPA",code:"MENUC",screen:"",desc:"Holds / freezes / stop payment",kbd:"ALT+O+F"},
+  {sys:"CPA",code:"MENUH",screen:"",desc:"Account history — transaction details",kbd:"ALT+O+H"},
+  {sys:"CPA",code:"MENUM",screen:"",desc:"Account maintenance",kbd:""},
+  {sys:"CPA",code:"MPLAN",screen:"",desc:"Account plan change (change account plan type)",kbd:"ALT+O+P"},
+  {sys:"CPA",code:"MENUS",screen:"",desc:"PTS / SSV / FEF — CMN donations · lodge/maintain/delete SSV and PTS",kbd:"ALT+O+S"},
+  {sys:"CPA",code:"MENUL",screen:"",desc:"Line of credit enquiry",kbd:""},
+  {sys:"CPA",code:"BCRL",screen:"",desc:"ULOC enquiry",kbd:""},
+  {sys:"CPA",code:"PCRL",screen:"",desc:"ULOC payout",kbd:""},
+  {sys:"CPA",code:"FCRL",screen:"",desc:"ULOC / HELOC fixed portion set-up",kbd:""},
+  {sys:"CPA",code:"HCRL",screen:"",desc:"Home equity line enquiry",kbd:""},
+  {sys:"CPA",code:"CLOSE",screen:"",desc:"Close an account",kbd:""},
+  {sys:"CPA",code:"MENUP",screen:"",desc:"SBB compliance review",kbd:""},
+
+  // ACS
+  {sys:"ACS",code:"MSTAT",screen:"",desc:"Change card status — cancellation, issued, deposit, close",kbd:"ALT+D+S"},
+  {sys:"ACS",code:"MPRO",screen:"",desc:"Update limits / fix PIN mismatch · change name on card, reset PIN, WD limit, cash back, replace card",kbd:"ALT+D+P"},
+  {sys:"ACS",code:"CARS",screen:"",desc:"ATM / IDP access, EasyWeb and EasyLine passwords · EL/EW reset and registration",kbd:"ALT+D+C"},
+  {sys:"ACS",code:"MACT",screen:"",desc:"Lodge accounts to debit card (CHQ, SAV, OTH) — add/change/delete accounts, set button type",kbd:"ALT+D+A"},
+  {sys:"ACS",code:"EACS",screen:"",desc:"Card info enquiry — WD limit, expiry, hold code, cash back, accounts lodged on card",kbd:"ALT+D+H"},
+  {sys:"ACS",code:"TACS",screen:"",desc:"Transfer ACS card — transfer all info to a new card",kbd:""},
+  {sys:"ACS",code:"OPEN",screen:"",desc:"Set up a new ACS card",kbd:""},
+  {sys:"ACS",code:"ENACS",screen:"",desc:"Card setup / change history",kbd:""},
+
+  // CCS
+  {sys:"CCS",code:"LONA",screen:"",desc:"Loan payments and maintenance (main entry)",kbd:""},
+  {sys:"CCS",code:"BRIC",screen:"",desc:"Payment change — frequency, amount, date",kbd:""},
+  {sys:"CCS",code:"PAYT",screen:"",desc:"Payment, payout, reversal",kbd:""},
+  {sys:"CCS",code:"RENW",screen:"",desc:"HELOC FRAO renewal",kbd:""},
+  {sys:"CCS",code:"LONE",screen:"",desc:"Loan enquiries",kbd:""},
+  {sys:"CCS",code:"EPAYT",screen:"",desc:"Payout enquiry",kbd:""},
+  {sys:"CCS",code:"ELON1",screen:"",desc:"Loan details page 1",kbd:""},
+  {sys:"CCS",code:"ELON2",screen:"",desc:"Loan details page 2",kbd:""},
+  {sys:"CCS",code:"ELON3",screen:"",desc:"Loan details page 3",kbd:""},
+  {sys:"CCS",code:"EDELD",screen:"",desc:"Loan delinquent details",kbd:""},
+  {sys:"CCS",code:"EFIN",screen:"",desc:"Loan history / annual interest totals",kbd:""},
+
+  // AFX
+  {sys:"AFX",code:"MENU",screen:"",desc:"Foreign exchange menu",kbd:""},
+  {sys:"AFX",code:"SCSS",screen:"",desc:"Order foreign cash for a client",kbd:""},
+  {sys:"AFX",code:"CENQ",screen:"",desc:"Foreign account balance enquiry",kbd:""},
+  {sys:"AFX",code:"HCON",screen:"",desc:"Receive / deliver / review foreign cash orders",kbd:""},
+
+  // MTG
+  {sys:"MTG",code:"MTGE",screen:"",desc:"Mortgage enquiries menu (1 general info, 2 statement, 5 renewal enquiry/scenario)",kbd:""},
+  {sys:"MTG",code:"MTGE 1",screen:"",desc:"Mortgage general info — 1.1 general, 1.2 commitment, 1.3 repayment, 1.4 tax, 1.5 transaction history",kbd:""},
+  {sys:"MTG",code:"MTGE 2",screen:"",desc:"Statement — 2.1 info statement / info-only discharge, 2.2 discharge statement (home branch)",kbd:""},
+  {sys:"MTG",code:"MTGE 5",screen:"",desc:"Mortgage renewal enquiry / scenario",kbd:""},
+  {sys:"MTG",code:"MTGA",screen:"",desc:"Mortgage maintenance menu",kbd:""},
+  {sys:"MTG",code:"MTGA 3",screen:"",desc:"Regular payment (e.g. missed payment)",kbd:""},
+  {sys:"MTG",code:"MTGA 7",screen:"",desc:"Pre-payment (lump sum payment)",kbd:""},
+  {sys:"MTG",code:"MTGA 13",screen:"",desc:"Direct debit account change",kbd:""},
+  {sys:"MTG",code:"MTGA 15",screen:"",desc:"Payment changes (frequency, amount, rapid)",kbd:""},
+  {sys:"MTG",code:"MTGA 18",screen:"",desc:"Tax changes (bank to pay or owner to pay)",kbd:""},
+  {sys:"MTG",code:"MTGA 19",screen:"",desc:"Mortgage renewal",kbd:""},
+  {sys:"MTG",code:"MTGA 25",screen:"",desc:"Mortgage deferral",kbd:""},
+];
+
+/* ---------- STATE ---------- */
+const LS_KEY="td_admin_trainer_v1";
+let store = loadStore();
+function loadStore(){
+  try{const s=JSON.parse(localStorage.getItem(LS_KEY));return s&&s.mastery?s:seed();}catch(e){return seed();}
+}
+function seed(){return {mastery:{},quizTotal:0,quizRight:0};}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(store));}catch(e){}}
+function mastery(code){return store.mastery[code]||0;} // 0..3
+function bump(code,right){
+  let v=mastery(code);
+  v = right ? Math.min(3,v+1) : Math.max(0,v-1);
+  store.mastery[code]=v; save();
+}
+
+/* ---------- HELPERS ---------- */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+function sysTag(sys){const c=SYS[sys].color;return `<span class="sys-tag" style="background:var(--${c}-bg);color:var(--${c})">${sys}</span>`;}
+function findCode(q){
+  q=q.trim().toUpperCase().replace(/\s+/g,' ');
+  if(!q)return null;
+  let exact=CODES.find(c=>c.code===q);
+  if(exact)return exact;
+  return CODES.find(c=>c.code.replace(/\s/g,'')===q.replace(/\s/g,''));
+}
+
+/* ---------- VIEW SWITCHING ---------- */
+$$('.nav button').forEach(b=>b.onclick=()=>{
+  $$('.nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  $('#view-'+b.dataset.view).classList.add('on');
+  window.scrollTo({top:0});
+  if(b.dataset.view==='progress')renderProgress();
+  if(b.dataset.view==='drill')startDrill();
+  if(b.dataset.view==='quiz')nextQuiz();
+});
+
+/* ---------- THEME ---------- */
+const themeBtn=$('#theme');
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('td_theme',t);}
+themeBtn.onclick=()=>{const cur=document.documentElement.getAttribute('data-theme');applyTheme(cur==='dark'?'light':'dark');};
+applyTheme(localStorage.getItem('td_theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+
+/* ---------- COMMAND TRAINER ---------- */
+const cmd=$('#cmd'),termout=$('#termout');
+function renderResult(){
+  const q=cmd.value;
+  if(!q.trim()){termout.innerHTML='<div class="res-empty">Start typing a code to see what it does…</div>';return;}
+  const hit=findCode(q);
+  if(hit){
+    const c=SYS[hit.sys].color;
+    termout.innerHTML=`<div class="res-card" style="border-left:3px solid var(--${c})">
+      ${sysTag(hit.sys)}
+      <div class="res-main">
+        <div class="res-code">${hit.code}${hit.screen?` <span style="color:var(--faint);font-weight:400">/ ${hit.screen}</span>`:''}</div>
+        <div class="res-desc">${hit.desc}</div>
+        ${hit.kbd?`<div class="res-desc" style="margin-top:6px;font-family:'IBM Plex Mono';font-size:12px">shortcut · ${hit.kbd}</div>`:''}
+      </div></div>`;
+  } else {
+    // partial matches
+    const qu=q.trim().toUpperCase();
+    const partials=CODES.filter(c=>c.code.startsWith(qu)).slice(0,4);
+    if(partials.length){
+      termout.innerHTML='<div class="res-empty">No exact match. Did you mean:</div><div class="hint-row" style="margin-top:8px">'+
+        partials.map(p=>`<button class="chip" data-fill="${p.code}">${p.code}</button>`).join('')+'</div>';
+      bindChips();
+    } else {
+      termout.innerHTML=`<div class="res-empty">No code matches "${q.trim().toUpperCase()}" — check the Reference tab.</div>`;
+    }
+  }
+}
+cmd.addEventListener('input',renderResult);
+function bindChips(){$$('.chip[data-fill]').forEach(ch=>ch.onclick=()=>{cmd.value=ch.dataset.fill;renderResult();cmd.focus();});}
+bindChips();
+
+/* ---------- BROWSE ---------- */
+let browseFilter='ALL', searchTerm='';
+function buildFilters(container,cb,withAll=true){
+  const el=$(container);
+  let html= withAll?`<button class="fbtn on" data-f="ALL">All</button>`:'';
+  html+=Object.keys(SYS).map(s=>`<button class="fbtn" data-f="${s}">${s}</button>`).join('');
+  el.innerHTML=html;
+  el.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+    el.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');cb(b.dataset.f);
+  });
+}
+buildFilters('#filters',f=>{browseFilter=f;renderBrowse();});
+$('#search').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase();renderBrowse();});
+function renderBrowse(){
+  const list=$('#browse-list');
+  let systems=Object.keys(SYS).filter(s=>browseFilter==='ALL'||s===browseFilter);
+  let html='';
+  let anyMatch=false;
+  systems.forEach(sys=>{
+    let items=CODES.filter(c=>c.sys===sys);
+    if(searchTerm){
+      items=items.filter(c=>c.code.toLowerCase().includes(searchTerm)||c.desc.toLowerCase().includes(searchTerm)||(c.screen||'').toLowerCase().includes(searchTerm));
+    }
+    if(!items.length)return;
+    anyMatch=true;
+    const col=SYS[sys].color;
+    html+=`<div class="sys-block"><div class="sys-title">${sysTag(sys)}<span class="name">${SYS[sys].name}</span><span class="count">${items.length}</span></div><div class="code-grid">`;
+    items.forEach(c=>{
+      html+=`<div class="code-card" style="border-left-color:var(--${col})">
+        <div class="top"><span class="code">${c.code}</span>${c.screen?`<span class="screen">${c.screen}</span>`:''}${c.kbd?`<span class="kbd">${c.kbd}</span>`:''}</div>
+        <div class="desc">${c.desc}</div></div>`;
+    });
+    html+='</div></div>';
+  });
+  list.innerHTML=anyMatch?html:'<div class="nores">No codes match your search.</div>';
+}
+renderBrowse();
+
+/* ---------- FLASHCARDS ---------- */
+let drillFilter='ALL', deck=[], drillIdx=0, drillKnown=0;
+buildFilters('#drill-filters',f=>{drillFilter=f;startDrill();});
+function startDrill(){
+  let pool=CODES.filter(c=>drillFilter==='ALL'||c.sys===drillFilter);
+  deck=shuffle([...pool]);
+  drillIdx=0;drillKnown=0;
+  $('#drill-active').style.display='block';
+  $('#drill-done').style.display='none';
+  showCard();
+}
+function showCard(){
+  if(drillIdx>=deck.length){finishDrill();return;}
+  const c=deck[drillIdx];
+  $('#flashcard').classList.remove('flip');
+  setTimeout(()=>{
+    $('#fc-code').textContent=c.code;
+    $('#fc-answer').textContent=c.desc;
+    $('#fc-screen').textContent=c.screen?`screen · ${c.screen}${c.kbd?' · '+c.kbd:''}`:(c.kbd?`shortcut · ${c.kbd}`:'');
+    const tag=sysTag(c.sys);
+    $('#fc-sys').outerHTML=tag.replace('sys-tag','sys-tag" id="fc-sys');
+    $('#fc-sys-b').outerHTML=tag.replace('sys-tag','sys-tag" id="fc-sys-b');
+  },120);
+  $('#drill-counter').textContent=`Card ${drillIdx+1} of ${deck.length}`;
+  $('#drill-known').textContent=`${drillKnown} known`;
+  $('#drill-progress').style.width=(drillIdx/deck.length*100)+'%';
+}
+$('#flashcard').onclick=()=>$('#flashcard').classList.toggle('flip');
+$('#drill-got').onclick=()=>{drillKnown++;bump(deck[drillIdx].code,true);drillIdx++;showCard();};
+$('#drill-again').onclick=()=>{bump(deck[drillIdx].code,false);deck.push(deck[drillIdx]);drillIdx++;showCard();};
+$('#drill-restart').onclick=startDrill;
+function finishDrill(){
+  $('#drill-active').style.display='none';
+  $('#drill-done').style.display='block';
+  $('#done-msg').textContent=`${drillKnown} marked known`;
+  $('#done-detail').textContent=`You went through ${deck.length} cards. Cards you sent back come around again until cleared.`;
+}
+
+/* ---------- QUIZ ---------- */
+let quizMode='c2m', quizFilter='ALL', quizAnswered=false, curQ=null, sessionScore=0, sessionTotal=0, streak=0;
+buildFilters('#quiz-filters',f=>{quizFilter=f;nextQuiz();});
+$$('#quiz-mode button').forEach(b=>b.onclick=()=>{
+  $$('#quiz-mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  quizMode=b.dataset.qmode;nextQuiz();
+});
+function quizPool(){return CODES.filter(c=>quizFilter==='ALL'||c.sys===quizFilter);}
+function weightedPick(pool){
+  // favor low-mastery codes
+  let bag=[];
+  pool.forEach(c=>{const w=4-mastery(c.code);for(let i=0;i<w;i++)bag.push(c);});
+  return bag[Math.floor(Math.random()*bag.length)];
+}
+function nextQuiz(){
+  const pool=quizPool();
+  if(pool.length<4){$('#quiz-q').textContent='Need at least 4 codes in this filter.';$('#quiz-opts').innerHTML='';return;}
+  quizAnswered=false;curQ=weightedPick(pool);
+  $('#quiz-next').classList.remove('show');
+  $('#quiz-feedback').textContent='';
+  const wrongs=shuffle(pool.filter(c=>c.code!==curQ.code)).slice(0,3);
+  const opts=shuffle([curQ,...wrongs]);
+  if(quizMode==='c2m'){
+    $('#quiz-q').innerHTML=`What does <span class="qcode">${curQ.code}</span> do?`;
+    $('#quiz-opts').innerHTML=opts.map(o=>`<button class="opt" data-code="${o.code}">${o.desc}</button>`).join('');
+  } else {
+    $('#quiz-q').innerHTML=`Which code do you use for: <br><span style="font-weight:400;color:var(--muted);font-size:16px">${curQ.desc}</span>`;
+    $('#quiz-opts').innerHTML=opts.map(o=>`<button class="opt" data-code="${o.code}"><span class="mono">${o.code}</span>${o.screen?` · ${o.screen}`:''} <span style="color:var(--faint)">— ${SYS[o.sys].name}</span></button>`).join('');
+  }
+  $$('#quiz-opts .opt').forEach(o=>o.onclick=()=>answerQuiz(o));
+  updateQuizScore();
+}
+function answerQuiz(btn){
+  if(quizAnswered)return;quizAnswered=true;
+  const chosen=btn.dataset.code;const right=chosen===curQ.code;
+  $$('#quiz-opts .opt').forEach(o=>{
+    o.classList.add('locked');
+    if(o.dataset.code===curQ.code)o.classList.add('correct');
+    else if(o.dataset.code===chosen)o.classList.add('wrong');
+  });
+  sessionTotal++;store.quizTotal++;
+  if(right){sessionScore++;store.quizRight++;streak++;$('#quiz-feedback').textContent='✓ correct';$('#quiz-feedback').style.color='var(--cpa)';}
+  else{streak=0;$('#quiz-feedback').textContent='✕ '+curQ.code+' is correct';$('#quiz-feedback').style.color='var(--mtg)';}
+  bump(curQ.code,right);save();
+  $('#quiz-next').classList.add('show');
+  updateQuizScore();
+}
+function updateQuizScore(){$('#quiz-score').textContent=`Score ${sessionScore} / ${sessionTotal} · streak ${streak}`;}
+$('#quiz-next').onclick=nextQuiz;
+
+/* ---------- PROGRESS ---------- */
+function renderProgress(){
+  const total=CODES.length;
+  const mastered=CODES.filter(c=>mastery(c.code)>=3).length;
+  $('#s-total').textContent=total;
+  $('#s-mastered').textContent=mastered;
+  $('#s-quizzes').textContent=store.quizTotal;
+  $('#s-accuracy').textContent=store.quizTotal?Math.round(store.quizRight/store.quizTotal*100)+'%':'—';
+  let html='';
+  Object.keys(SYS).forEach(sys=>{
+    const items=CODES.filter(c=>c.sys===sys);
+    const score=items.reduce((a,c)=>a+mastery(c.code),0);
+    const pct=Math.round(score/(items.length*3)*100);
+    const col=SYS[sys].color;
+    html+=`<div class="mastery-row">${sysTag(sys)}<div class="mastery-bar"><i style="width:${pct}%;background:var(--${col})"></i></div><span class="pct">${pct}%</span></div>`;
+  });
+  $('#mastery-list').innerHTML=html;
+}
+$('#reset').onclick=()=>{
+  if(confirm('Reset all progress? This clears mastery and quiz stats saved in this browser.')){
+    store=seed();save();renderProgress();
+  }
+};
+
+/* ---------- UTIL ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* init */
+cmd.focus();
+</script>
+</body>
+</html>
